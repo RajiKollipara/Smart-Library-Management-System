@@ -20,7 +20,10 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Compile application
+      - name: Compile application and tests
         run: |
           mkdir -p out
           javac -d out *.java
+
+      - name: Run regression tests
+        run: java -cp out LibraryManagerTest
