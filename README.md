@@ -1,5 +1,7 @@
 # Smart Library Management System
 
+[![Java CI](https://github.com/RajiKollipara/Smart-Library-Management-System/actions/workflows/java-ci.yml/badge.svg)](https://github.com/RajiKollipara/Smart-Library-Management-System/actions/workflows/java-ci.yml)
+
 A desktop library management application built with **Java Swing**. It provides a graphical interface for maintaining book records and tracking issue/return status, with records persisted locally in a CSV file.
 
 ## Features
@@ -52,6 +54,10 @@ You need a JDK installed.
    ```
 
 The application reads and writes `books.csv` in the working directory. The file is created when the first book is added.
+
+## Continuous Integration
+
+A GitHub Actions workflow runs on pushes and pull requests targeting `main`. It sets up JDK 21 and compiles all Java source files to catch compilation errors automatically.
 
 ## Data Format and Behavior
 
