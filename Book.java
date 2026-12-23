@@ -66,9 +66,8 @@ public class Book implements Serializable {
     }
 
     private static String escapeCsv(String value) {
-        String safe = value == null ? "" : value;
-        if (safe.contains(",") || safe.contains("\"") ||
-                safe.contains("\n") || safe.contains("\r")) {
+        String safe = value == null ? "" : value.replace('\r', ' ').replace('\n', ' ');
+        if (safe.contains(",") || safe.contains("\"")) {
             return "\"" + safe.replace("\"", "\"\"") + "\"";
         }
         return safe;
@@ -87,7 +86,9 @@ public class Book implements Serializable {
             throw new IllegalArgumentException("Invalid issued status: " + issuedValue);
         }
         book.setIssued(Boolean.parseBoolean(issuedValue));
-        book.setIssuedTo(fields.get(4));
+        if (book.isIssued()) {
+            book.setIssuedTo(fields.get(4));
+        }
         return book;
     }
 
