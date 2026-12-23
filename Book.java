@@ -55,7 +55,7 @@ public class Book implements Serializable {
         };
     }
 
-    /** Serializes fields as CSV, quoting commas, quotes, and line breaks safely. */
+    /** Serializes fields as CSV, quoting commas and quotes; line breaks are normalized to spaces. */
     public String toCSV() {
         return String.join(",",
             escapeCsv(bookId),
