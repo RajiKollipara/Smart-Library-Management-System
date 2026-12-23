@@ -55,9 +55,19 @@ You need a JDK installed.
 
 The application reads and writes `books.csv` in the working directory. The file is created when the first book is added.
 
+## Tests
+
+A lightweight regression test program checks book creation, duplicate-ID rejection, ID/title search, issue/return behavior, CSV persistence (including commas and quotation marks), and deletion.
+
+Run the tests locally after compiling:
+
+```bash
+java LibraryManagerTest
+```
+
 ## Continuous Integration
 
-A GitHub Actions workflow runs on pushes and pull requests targeting `main`. It sets up JDK 21 and compiles all Java source files to catch compilation errors automatically.
+A GitHub Actions workflow runs on pushes and pull requests targeting `main`. It sets up JDK 21, compiles the application and test source files, and runs `LibraryManagerTest` automatically.
 
 ## Data Format and Behavior
 
