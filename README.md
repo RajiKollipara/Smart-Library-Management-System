@@ -13,7 +13,7 @@ A desktop library management application built with **Java Swing**. It provides 
 - View book records and issue status in a non-editable table
 - Select a table row to load its details into the form
 - Save and reload records using UTF-8 CSV file handling
-- Correctly quote CSV values containing commas, quotation marks, or line breaks
+- Quote CSV values containing commas or quotation marks; normalize line breaks to spaces
 - Skip malformed CSV records with a diagnostic message instead of stopping the entire load
 
 ## Tech Stack
@@ -59,7 +59,7 @@ The application reads and writes `books.csv` in the working directory. The file 
 - Search checks exact book ID first, then searches titles without regard to letter case.
 - A book cannot be issued if it is already issued or if the student name is blank.
 - Returning a book clears its issued-to value.
-- CSV fields are escaped so commas and quotation marks in book details do not corrupt the stored records.
+- CSV fields are escaped so commas and quotation marks in book details do not corrupt the stored records. Line breaks in field values are normalized to spaces so each book remains one CSV record.
 - If an individual CSV row is malformed, it is skipped and a message is printed to the terminal.
 
 ## Current Scope
