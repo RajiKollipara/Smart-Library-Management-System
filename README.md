@@ -1,31 +1,36 @@
 # Smart Library Management System
 
-A desktop library management application built with **Java Swing**. The application provides a graphical interface for maintaining book records and tracking issue/return status, with data stored in a CSV file.
+A desktop library management application built with **Java Swing**. It provides a graphical interface for maintaining book records and tracking issue/return status, with records persisted locally in a CSV file.
 
 ## Features
 
-- Add and delete book records
-- Search by book ID or title
-- Issue available books to students
+- Add books with required-field validation
+- Prevent duplicate book IDs (case-insensitive)
+- Delete books by ID
+- Search books by ID or a title fragment
+- Issue available books to a student
 - Return issued books
-- Save and reload records using CSV file handling
-- Display book information through a Swing GUI
+- View book records and issue status in a non-editable table
+- Select a table row to load its details into the form
+- Save and reload records using UTF-8 CSV file handling
+- Correctly quote CSV values containing commas, quotation marks, or line breaks
+- Skip malformed CSV records with a diagnostic message instead of stopping the entire load
 
 ## Tech Stack
 
 - Java
 - Java Swing
 - Object-Oriented Programming
-- ArrayList collections
+- ArrayList / List collections
 - File I/O and CSV persistence
 
 ## Project Structure
 
 | File | Responsibility |
 |---|---|
-| `Book.java` | Book data model and CSV conversion |
-| `LibraryManager.java` | Book operations and file persistence |
-| `LibraryUI.java` | Desktop user interface |
+| `Book.java` | Book model, validation, table representation, CSV serialization/parsing |
+| `LibraryManager.java` | Book operations, duplicate checking, and file persistence |
+| `LibraryUI.java` | Swing desktop interface and user interactions |
 | `Main.java` | Application entry point |
 
 ## Run Locally
@@ -46,15 +51,20 @@ You need a JDK installed.
    java Main
    ```
 
-The application reads and writes its `books.csv` data file in the working directory.
+The application reads and writes `books.csv` in the working directory. The file is created when the first book is added.
 
-## Demo
+## Data Format and Behavior
 
-A screen-recording demo is available in the [demo folder](demo/).
+- Book IDs are treated as unique without regard to letter case.
+- Search checks exact book ID first, then searches titles without regard to letter case.
+- A book cannot be issued if it is already issued or if the student name is blank.
+- Returning a book clears its issued-to value.
+- CSV fields are escaped so commas and quotation marks in book details do not corrupt the stored records.
+- If an individual CSV row is malformed, it is skipped and a message is printed to the terminal.
 
-## Notes
+## Current Scope
 
-This is a lightweight desktop project intended to demonstrate Java fundamentals, Swing UI development, collections, and file handling. The CSV format is simple; book titles or author names containing commas are not currently escaped.
+This is a lightweight, single-user desktop application intended to demonstrate Java fundamentals, Swing UI development, collections, input validation, and file persistence. It currently uses a local CSV file rather than a database or multi-user service.
 
 ## Author
 
