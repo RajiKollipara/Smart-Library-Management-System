@@ -1,44 +1,60 @@
-
 # Smart Library Management System
 
-A desktop Library Management application developed using **Java Swing**. It allows users to manage books through a simple graphical interface with persistent CSV storage.
+A desktop library management application built with **Java Swing**. The application provides a graphical interface for maintaining book records and tracking issue/return status, with data stored in a CSV file.
 
 ## Features
 
-- Add new books
-- Search books by ID or title
-- Delete books
-- Issue and return books
-- Automatic data saving using CSV
-- User-friendly Java Swing GUI
+- Add and delete book records
+- Search by book ID or title
+- Issue available books to students
+- Return issued books
+- Save and reload records using CSV file handling
+- Display book information through a Swing GUI
 
 ## Tech Stack
 
 - Java
 - Java Swing
-- OOP (Object-Oriented Programming)
-- Collections (ArrayList)
-- File Handling (CSV)
+- Object-Oriented Programming
+- ArrayList collections
+- File I/O and CSV persistence
 
 ## Project Structure
 
-Book.java – Book model
+| File | Responsibility |
+|---|---|
+| `Book.java` | Book data model and CSV conversion |
+| `LibraryManager.java` | Book operations and file persistence |
+| `LibraryUI.java` | Desktop user interface |
+| `Main.java` | Application entry point |
 
-LibraryManager.java – Business logic
+## Run Locally
 
-LibraryUI.java – GUI interface
+You need a JDK installed.
 
-Main.java – Application entry point
+1. Clone this repository.
+2. Open a terminal in the project directory.
+3. Compile the Java files:
 
-books.csv – Data storage
-
-## How to Run
-
-1. Compile the project:
+   ```bash
    javac *.java
+   ```
 
-2. Run the application:
+4. Start the application:
+
+   ```bash
    java Main
+   ```
+
+The application reads and writes its `books.csv` data file in the working directory.
+
+## Demo
+
+A screen-recording demo is available in the [demo folder](demo/).
+
+## Notes
+
+This is a lightweight desktop project intended to demonstrate Java fundamentals, Swing UI development, collections, and file handling. The CSV format is simple; book titles or author names containing commas are not currently escaped.
 
 ## Author
 
