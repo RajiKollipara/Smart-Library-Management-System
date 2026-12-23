@@ -39,7 +39,7 @@ public class LibraryManagerTest {
 
             check(reloaded.returnBook("B101"), "An issued book should be returnable.");
             check(!reloaded.returnBook("B101"), "An available book should not be returned twice.");
-            check(!reloaded.searchBook("missing"), "A missing book should not be found.");
+            check(reloaded.searchBook("missing") == null, "A missing book should not be found.");
 
             check(reloaded.deleteBook("b101"), "A book should be deletable by case-insensitive ID.");
             check(!reloaded.deleteBook("B101"), "Deleting the same book twice should report false.");
